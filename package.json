@@ -8,8 +8,8 @@
   },
   "scripts": {
     "dev": "node server.js --dev",
-    "build": "next build",
-    "postinstall": "next build",
+    "build": "next build --webpack",
+    "postinstall": "next build --webpack",
     "start": "node server.js",
     "test": "node --test"
   },
