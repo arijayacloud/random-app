@@ -6,12 +6,17 @@ const KEY = 'roadmap-mcp';
 const ALPHABET = 'abcdefghijklmnopqrstuvwxyz0123456789';
 const newCode = () => Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) => ALPHABET[b % ALPHABET.length]).join('');
 
-const clients = (url) => [
-  ['claude', 'Claude (web / Desktop)', `Buka claude.ai/customize/connectors → + Add → Add custom connector.\nIsi URL di bawah, pilih "No sign-in", lalu Add.`, url],
-  ['claude-code', 'Claude Code', 'Jalankan di terminal:', `claude mcp add --transport http roadmap ${url}`],
-  ['codex', 'Codex CLI', 'Tambahkan ke ~/.codex/config.toml:', `[mcp_servers.roadmap]\nurl = "${url}"`],
-  ['lain', 'Chatbot lain', 'Tambahkan server MCP jenis Streamable HTTP, tanpa login, dengan URL:', url],
-];
+const configFor = (url) => JSON.stringify({ mcpServers: { roadmap: { type: 'http', url } } }, null, 2);
+
+const installPromptFor = (url) => `Tolong pasang server MCP berikut ke dirimu sendiri dengan nama "roadmap". Jenisnya Streamable HTTP, tanpa login.
+
+${configFor(url)}
+
+Aturan:
+- Sesuaikan formatnya dengan aplikasimu (Claude Code: perintah "claude mcp add" atau .mcp.json; Codex: tabel [mcp_servers.roadmap] berisi url di ~/.codex/config.toml).
+- Tambahkan saja, jangan ubah atau hapus server dan pengaturan lain.
+- Kalau kamu tidak bisa mengubah konfigurasi sendiri, pandu saya langkah demi langkah.
+- Setelah selesai, beri tahu kalau saya perlu memulai ulang sesi, lalu cek apakah tool save_roadmap sudah tersedia.`;
 
 const promptFor = (code) => `Kamu adalah perancang roadmap belajar saya. Gunakan server MCP "roadmap".
 
@@ -48,7 +53,6 @@ function Copy({ value }) {
 
 export default function McpPage() {
   const [state, setState] = useState(null);
-  const [tab, setTab] = useState('claude');
   const [url, setUrl] = useState('');
 
   useEffect(() => {
@@ -90,7 +94,6 @@ export default function McpPage() {
   }, [code]);
 
   if (!state) return null;
-  const [, , hint, snippet] = clients(url).find(([id]) => id === tab);
   const set = (key) => (value) => setState((s) => ({ ...s, [key]: value }));
 
   return (
@@ -108,20 +111,18 @@ export default function McpPage() {
         <div className="card form">
           <section className="step">
             <h2>1. Hubungkan server MCP</h2>
-            <p>Cukup sekali per chatbot.</p>
-            <div className="quick">
-              {clients(url).map(([id, label]) => (
-                <button type="button" key={id} className={tab === id ? 'active' : ''} aria-pressed={tab === id} onClick={() => setTab(id)}>
-                  {label}
-                </button>
-              ))}
-            </div>
-            <p className="hint">{hint}</p>
-            <Copy value={snippet} />
+            <p>Cukup sekali. Salin prompt ini ke Claude Code, Codex, atau agen lain, dan biarkan ia memasangnya sendiri.</p>
+            <Copy value={installPromptFor(url)} />
+            <p className="hint">Mau pasang manual? Ini konfigurasi JSON-nya:</p>
+            <Copy value={configFor(url)} />
+            <p className="hint">
+              Claude web/Desktop tidak bisa memasang sendiri: buka claude.ai/customize/connectors → + Add → Add custom connector, isi {url}, pilih
+              "No sign-in".
+            </p>
           </section>
 
           <section className="step">
-            <h2>2. Salin prompt ke chatbot</h2>
+            <h2>2. Salin prompt roadmap</h2>
             <p>Isi bagian dalam [kurung siku] sebelum dikirim.</p>
             <Copy value={promptFor(state.code)} />
           </section>
