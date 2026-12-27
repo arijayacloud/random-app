@@ -1,5 +1,7 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
+import RoadmapView from './components/RoadmapView';
 
 const EXAMPLES = [
   { icon: '🀄', goal: 'Belajar Mandarin', days: 90 },
@@ -64,12 +66,6 @@ export default function Home() {
     }
   }
 
-  const weeks = result?.roadmap.weeks ?? [];
-  const total = weeks.reduce((n, w) => n + w.tasks.length, 0);
-  const checked = Object.values(done).filter(Boolean).length;
-  const percent = total ? Math.round((checked / total) * 100) : 0;
-  const allOpen = weeks.length > 0 && weeks.every((w) => open[w.week]);
-
   return (
     <>
       <div className="backdrop" aria-hidden="true" />
@@ -80,6 +76,9 @@ export default function Home() {
             Ubah tujuan belajar jadi <em>rencana mingguan</em>
           </h1>
           <p>Ceritakan apa yang ingin Anda kuasai dan berapa waktu yang Anda punya.</p>
+          <Link href="/mcp" className="mcp-link">
+            🔌 Rancang pakai AI Anda sendiri (MCP) →
+          </Link>
         </header>
 
         <form onSubmit={submit} className="card form">
@@ -162,65 +161,15 @@ export default function Home() {
         </form>
 
         {result && (
-          <section ref={resultRef} className="result">
-            <div className="card summary">
-              <div className="ring" style={{ '--p': percent }}>
-                <span>{percent}%</span>
-              </div>
-              <div>
-                <span className="pill">{result.source === 'ai' ? 'Disusun oleh AI' : 'Disusun dari template'}</span>
-                <h2>{result.roadmap.title}</h2>
-                <p>{result.roadmap.summary}</p>
-                <small>
-                  {checked} dari {total} tugas selesai
-                </small>
-              </div>
-            </div>
-
-            <div className="toolbar">
-              <h3>Linimasa</h3>
-              <button type="button" onClick={() => setOpen(allOpen ? {} : Object.fromEntries(weeks.map((w) => [w.week, true])))}>
-                {allOpen ? 'Tutup semua' : 'Buka semua'}
-              </button>
-            </div>
-
-            <ol className="timeline">
-              {weeks.map((w) => {
-                const count = w.tasks.filter((_, i) => done[`${w.week}-${i}`]).length;
-                const complete = count === w.tasks.length;
-                return (
-                  <li key={w.week} className={complete ? 'complete' : ''}>
-                    <span className="dot">{complete ? '✓' : w.week}</span>
-                    <div className="card week">
-                      <button type="button" className="week-head" aria-expanded={!!open[w.week]} onClick={() => setOpen({ ...open, [w.week]: !open[w.week] })}>
-                        <span>
-                          <small>Minggu {w.week}</small>
-                          <strong>{w.theme}</strong>
-                        </span>
-                        <span className="count">
-                          {count}/{w.tasks.length}
-                        </span>
-                      </button>
-                      {open[w.week] && (
-                        <div className="week-body">
-                          {w.tasks.map((task, i) => {
-                            const id = `${w.week}-${i}`;
-                            return (
-                              <label className="task" key={id}>
-                                <input type="checkbox" checked={!!done[id]} onChange={(e) => setDone({ ...done, [id]: e.target.checked })} />
-                                <span>{task}</span>
-                              </label>
-                            );
-                          })}
-                          <p className="milestone">🎯 {w.milestone}</p>
-                        </div>
-                      )}
-                    </div>
-                  </li>
-                );
-              })}
-            </ol>
-          </section>
+          <RoadmapView
+            ref={resultRef}
+            roadmap={result.roadmap}
+            label={result.source === 'ai' ? 'Disusun oleh AI' : 'Disusun dari template'}
+            done={done}
+            setDone={setDone}
+            open={open}
+            setOpen={setOpen}
+          />
         )}
       </main>
     </>

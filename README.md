@@ -13,3 +13,10 @@ Next.js + Express. Pengguna memilih tujuan, durasi, jam per hari, dan level, lal
 
 Isi `ANTHROPIC_API_KEY` di environment server untuk memakai Claude. Tanpa key, atau jika panggilan gagal,
 roadmap disusun dari template bawaan.
+
+## MCP: roadmap dirancang AI milik pengguna
+
+- Endpoint: `POST /api/mcp` (Streamable HTTP, tanpa login). Tool: `save_roadmap`, `get_roadmap`.
+- Halaman `/mcp` berisi cara menghubungkan chatbot dan prompt siap salin dengan kode sesi.
+- Browser menyimpan hasil di Session Storage. Server hanya menitipkannya di folder temp maksimal 24 jam.
+- Siapa pun yang memegang kode sesi bisa membaca dan mengganti roadmap sesi tersebut.

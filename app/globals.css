@@ -110,3 +110,13 @@ input[type=range] { width: 100%; accent-color: var(--accent); margin: 14px 0; }
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
 }
+
+.mcp-link { display: inline-block; margin-top: 16px; color: var(--accent); font-weight: 600; text-decoration: none; }
+.mcp-link:hover { text-decoration: underline; }
+.step h2 { font-size: 1.15rem; margin: 0 0 4px; }
+.step p { margin: 0 0 10px; color: var(--muted); font-size: .92rem; }
+.step .hint { white-space: pre-line; margin-top: 12px; }
+.copy { position: relative; }
+.copy pre { margin: 0; padding: 14px 16px 50px; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .85rem; max-height: 340px; overflow: auto; }
+.copy button { position: absolute; right: 10px; bottom: 10px; border: 0; border-radius: 9px; padding: 6px 14px; background: var(--accent); color: #fff; font-weight: 600; font-size: .82rem; }
+.link { background: none; border: 0; padding: 0; color: var(--accent); font-weight: 600; }
