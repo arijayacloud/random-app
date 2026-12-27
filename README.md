@@ -18,5 +18,7 @@ roadmap disusun dari template bawaan.
 
 - Endpoint: `POST /api/mcp` (Streamable HTTP, tanpa login). Tool: `save_roadmap`, `get_roadmap`.
 - Halaman `/mcp` berisi cara menghubungkan chatbot dan prompt siap salin dengan kode sesi.
+- Maksimal 100 sesi aktif, 10 sesi baru per IP per hari; revisi sesi yang sudah ada tidak dihitung.
+- API dibatasi 240 permintaan per menit per IP. Header keamanan diatur di `lib/security.js`.
 - Browser menyimpan hasil di Session Storage. Server hanya menitipkannya di folder temp maksimal 24 jam.
 - Siapa pun yang memegang kode sesi bisa membaca dan mengganti roadmap sesi tersebut.

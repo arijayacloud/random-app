@@ -74,7 +74,7 @@ export default function McpPage() {
     let stop = false;
     async function check() {
       try {
-        const data = await (await fetch(`/api/session/${code}`)).json();
+        const data = await (await fetch('/api/session', { headers: { 'x-session-code': code } })).json();
         if (stop || !data.roadmap) return;
         setState((s) =>
           s.code === code && data.updatedAt !== s.updatedAt
