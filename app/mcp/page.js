@@ -1,6 +1,5 @@
 'use client';
 import { useEffect, useState } from 'react';
-import Link from 'next/link';
 import RoadmapView from '../components/RoadmapView';
 
 const KEY = 'roadmap-mcp';
@@ -104,9 +103,6 @@ export default function McpPage() {
             Biar <em>AI Anda</em> yang merancang
           </h1>
           <p>Hubungkan chatbot, salin prompt, dan roadmapnya muncul di halaman ini.</p>
-          <Link href="/" className="mcp-link">
-            ← Kembali ke generator
-          </Link>
         </header>
 
         <div className="card form">

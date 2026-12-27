@@ -30,7 +30,7 @@ body { margin: 0; background: var(--bg); color: var(--text); font-family: Inter,
 .backdrop { position: fixed; inset: 0; z-index: -1; background:
   radial-gradient(600px 380px at 12% -5%, color-mix(in srgb, var(--accent) 28%, transparent), transparent),
   radial-gradient(520px 340px at 92% 4%, color-mix(in srgb, var(--accent-2) 22%, transparent), transparent); }
-main { max-width: 760px; margin: 0 auto; padding: 48px 18px 80px; }
+main { max-width: 760px; margin: 0 auto; padding: 40px 18px 80px; }
 button, input { font: inherit; color: inherit; }
 button { cursor: pointer; }
 :focus-visible { outline: 3px solid color-mix(in srgb, var(--accent) 55%, transparent); outline-offset: 2px; }
@@ -111,8 +111,6 @@ input[type=range] { width: 100%; accent-color: var(--accent); margin: 14px 0; }
   * { animation: none !important; transition: none !important; }
 }
 
-.mcp-link { display: inline-block; margin-top: 16px; color: var(--accent); font-weight: 600; text-decoration: none; }
-.mcp-link:hover { text-decoration: underline; }
 .step h2 { font-size: 1.15rem; margin: 0 0 4px; }
 .step p { margin: 0 0 10px; color: var(--muted); font-size: .92rem; }
 .step .hint { white-space: pre-line; margin-top: 12px; }
@@ -120,3 +118,12 @@ input[type=range] { width: 100%; accent-color: var(--accent); margin: 14px 0; }
 .copy pre { margin: 0; padding: 14px 16px 50px; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .85rem; max-height: 340px; overflow: auto; }
 .copy button { position: absolute; right: 10px; bottom: 10px; border: 0; border-radius: 9px; padding: 6px 14px; background: var(--accent); color: #fff; font-weight: 600; font-size: .82rem; }
 .link { background: none; border: 0; padding: 0; color: var(--accent); font-weight: 600; }
+
+.navbar { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 78%, transparent); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+.navbar > div { max-width: 760px; margin: 0 auto; padding: 10px 18px; display: flex; justify-content: space-between; align-items: center; }
+.navbar a { text-decoration: none; color: var(--muted); font-weight: 600; }
+.navbar .brand { color: var(--text); font-weight: 800; }
+.navbar ul { display: flex; gap: 6px; list-style: none; margin: 0; padding: 0; }
+.navbar ul a { display: block; padding: 6px 16px; border-radius: 999px; font-size: .92rem; }
+.navbar ul a:hover { color: var(--accent); }
+.navbar ul a.active { background: var(--soft); color: var(--accent); }

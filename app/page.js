@@ -1,6 +1,5 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
-import Link from 'next/link';
 import RoadmapView from './components/RoadmapView';
 
 const EXAMPLES = [
@@ -76,9 +75,6 @@ export default function Home() {
             Ubah tujuan belajar jadi <em>rencana mingguan</em>
           </h1>
           <p>Ceritakan apa yang ingin Anda kuasai dan berapa waktu yang Anda punya.</p>
-          <Link href="/mcp" className="mcp-link">
-            🔌 Rancang pakai AI Anda sendiri (MCP) →
-          </Link>
         </header>
 
         <form onSubmit={submit} className="card form">
